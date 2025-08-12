@@ -24,15 +24,15 @@ Now it's time to edit the provided HTML file. Open the file with any text editor
 
 You'll need to change a few key things inside the <script> tag near the bottom of the file.
 
-const ADMIN_ID = 6620735941; // IMPORTANT: Replace with your Admin Telegram ID
+const ADMIN_ID = 6357701459; // IMPORTANT: Replace with your Admin Telegram ID
 
 
-Replace 6620735941 with your own Telegram User ID. You can use the @userinfobot on Telegram to find your ID.
+Replace 6357701459 with your own Telegram User ID. You can use the @userinfobot on Telegram to find your ID.
 
-Set Your Bot's Sunjidbdbot and Web App Name:
+Set Your Bot's BdEasyearn and BdEasyearn_bot';
 Locate the BOT_USERNAME and WEBAPP_NAME variables
-const BOT_USERNAME = 'Sunjidbdbot'; // IMPORTANT: Replace with your bot's username
-const WEBAPP_NAME = 'YourWebAppName'; // IMPORTANT: Replace with your webapp name
+const BOT_USERNAME = 'BdEasyearn'; // IMPORTANT: Replace with your bot's username
+const WEBAPP_NAME = 'BdEasyearn_bot'; // IMPORTANT: Replace with your webapp name
 
 
 In YourBotUsername, enter the username of the bot you created with BotFather (e.g., MyEarningTest_bot). In YourWebAppName, enter the name you want to use for your web app (this will be used to generate referral links).
@@ -47,12 +47,19 @@ Modify the Ad Function: In the code, there is a function called requestAd.
 
 Generated javascript
 
- requestAd(type = 'rewarded') {
-    // ...
-    show_9459352(type === 'popup' ? 'pop' : undefined)
-        .then(handleAdSuccess)
-        .catch(handleAdError);
-}
+ 
+
+// Rewarded Popup
+
+show_9687943('pop').then(() => {
+    // user watch ad till the end or close it in interstitial format
+    // your code to reward user for rewarded format
+}).catch(e => {
+    // user get error during playing ad
+    // do nothing or whatever you want
+})
+
+        
 You need to replace the show_9459352(...) function call with the function provided by your ad network for showing rewarded or pop-up ads.
 
 Step 3: Host the File Online
@@ -92,7 +99,9 @@ Html Script
 
     
 
-    <!-- <script src='//libtl.com/sdk.js' data-zone='9678698' data-sdk='show_9678698'></script>
+    <!-- 1. Monetage SDK Script -->
+
+   <script src='//libtl.com/sdk.js' data-zone='9687943' data-sdk='show_9687943'></script>
 
 
     <!-- 2. Telegram Web App Script -->
@@ -135,7 +144,7 @@ Html Script
 
         .header { margin-bottom: 25px; }
 
-        .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 5px; color: #ffffff; }
+        .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 5px; color: #fffff; }
 
         .header p { color: var(--tg-theme-hint-color); font-size: 16px; }
 
@@ -181,11 +190,11 @@ Html Script
 
         .btn:active { transform: scale(0.98); }
 
-        .btn:disabled { background: #555; color: #888; cursor: not-allowed; box-shadow: none; transform: none; }
+        .btn:display { background: #555; color: #888; cursor: not-allowed; box-shadow: none; transform: none; }
 
         #mainWithdrawBtn { background: linear-gradient(145deg, var(--success-color), #1e7e34); box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2); }
 
-        #mainWithdrawBtn:disabled { background: #555; box-shadow: none; }
+        #mainWithdrawBtn:display { background: #555; box-shadow: none; }
 
         .status-message {
 
@@ -277,7 +286,7 @@ Html Script
 
         <!-- Home / Task View -->
 
-        <div id="home-view" class="view">
+        <div id="BdEasyearn_bot" class="BdEasyearn_bot">
 
             <div class="header"><h1>Earning Technology</h1><p>Watch Ads and Earn USDT</p></div>
 
@@ -309,7 +318,7 @@ Html Script
 
         <div id="withdraw-view" class="view">
 
-            <div class="header"><h1>Withdraw</h1><p>Request your earnings</p></div>
+            <div class="bg_color"><h1>Withdraw</h1><p>Request your earnings</p></div>
 
             <div class="card">
 
@@ -343,9 +352,9 @@ Html Script
 
         <!-- Referral View -->
 
-        <div id="referral-view" class="view">
+        <div id="referral-view" class="BdEasyearn_bot">
 
-            <div class="header"><h1>Referrals</h1><p>Invite friends and earn more!</p></div>
+            <div class="bg_color"><h1>Referrals</h1><p>Invite friends and earn more!</p></div>
 
             <div class="card">
 
@@ -367,7 +376,7 @@ Html Script
 
                 <p>Share this link with your friends. You get 0.5 USDT for each verified friend who joins!</p>
 
-                <p id="referralLink" title="Click to copy"></p>
+                <p id="referral-view" title="Click to copy"></p>
 
                 <p style="font-size:12px; color:var(--tg-theme-hint-color); margin-top:15px;">Note: Referral rewards require backend processing and will be credited to your balance after verification.</p>
 
@@ -381,7 +390,7 @@ Html Script
 
         <div class="status-message" id="statusMessage"></div>
 
-        <div class="admin-panel" id="adminPanel"><h3>👑 Admin Panel</h3><p id="userInfo"></p></div>
+        <div class="BdEasyearn_bot" id="BdEasyearn"><h3> Admin Panel</h3><p id="userInfo"></p></div>
 
     </div>
 
@@ -403,7 +412,7 @@ Html Script
 
     <script>
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('html', function () {
 
             const tg = window.Telegram.WebApp;
 
@@ -433,9 +442,9 @@ Html Script
 
             const ADMIN_ID = 6620735941; // EDIT_THIS: Replace with your numeric Telegram User ID.
 
-            const BOT_USERNAME = 'Sunjidbdbot'; // EDIT_THIS: Replace with your bot's username.
+            const BOT_USERNAME = 'BdEasyearn_bot'; // EDIT_THIS: Replace with your bot's username.
 
-            const WEBAPP_NAME = 'Sunjidbdbot';   // EDIT_THIS: Replace with your web app's short name.
+            const WEBAPP_NAME = 'BdEasyearn';   // EDIT_THIS: Replace with your web app's short name.
 
             
 
@@ -719,7 +728,7 @@ Html Script
 
                 const user = tg.initDataUnsafe.user;
 
-                if (user && user.id && BOT_USERNAME !== 'Sunjidbdbot' && WEBAPP_NAME !== 'EARN AD SURVEY') {
+                if (user && user.id && BOT_USERNAME !== 'YourBotUsername' && WEBAPP_NAME !== 'YourWebAppName') {
 
                     referralLinkDisplay.textContent = `https://t.me/${BOT_USERNAME}/${WEBAPP_NAME}?startapp=ref${user.id}`;
 
@@ -847,7 +856,10 @@ Html Script
 
                     adminPanel.style.display = 'block';
 
-                    userInfoDisplay.textContent = `Welcome, Admin! User: ${user.first_name} (@${user.username || 'N/A'}), ID: ${user.id}`;
+                    userInfoDisplay.textContent = let user = {
+  userInfoDisplay.textContent = `Welcome, Admin! User: ${user.first_name} (@${user.username || 'N/A'}), ID: ${user.id}`;
+
+
 
                 }
 
